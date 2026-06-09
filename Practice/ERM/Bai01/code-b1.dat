@@ -1,0 +1,41 @@
+/*==============================================================*/
+/* DBMS name:      Microsoft Access 2000                        */
+/* Created on:     12/6/2024 9:01:43 AM                         */
+/*==============================================================*/
+
+
+alter table SINHVIEN
+   drop constraint FK_SINHVIEN_THUOC_LOPHOC;
+
+drop table LOPHOC;
+
+drop table SINHVIEN;
+
+/*==============================================================*/
+/* Table: LOPHOC                                                */
+/*==============================================================*/
+create table LOPHOC
+(
+    MALOP                CHAR(10)        not null,
+    TENLOP               CHAR(30),
+    SISO                 INTEGER,
+constraint PK_LOPHOC primary key (MALOP)
+);
+
+/*==============================================================*/
+/* Table: SINHVIEN                                              */
+/*==============================================================*/
+create table SINHVIEN
+(
+    MASV                 CHAR(10)        not null,
+    MALOP                CHAR(10)        not null,
+    TENSV                CHAR(30),
+    NGAYSINH             DATETIME,
+    DIACHI               CHAR(30),
+constraint PK_SINHVIEN primary key (MASV)
+);
+
+alter table SINHVIEN
+   add constraint FK_SINHVIEN_THUOC_LOPHOC foreign key (MALOP)
+      references LOPHOC (MALOP);
+

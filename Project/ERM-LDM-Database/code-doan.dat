@@ -1,0 +1,128 @@
+/*==============================================================*/
+/* DBMS name:      Microsoft Access 2000                        */
+/* Created on:     12/13/2024 2:34:54 PM                        */
+/*==============================================================*/
+
+
+alter table GOMCHITIET
+   drop constraint FK_GOMCHITI_GOMCHITIE_PHIEUDEX;
+
+alter table GOMCHITIET
+   drop constraint FK_GOMCHITI_GOMCHITIE_HANGHOA;
+
+alter table NHANVIEN
+   drop constraint FK_NHANVIEN_CO_CHUCVU;
+
+alter table NHANVIEN
+   drop constraint FK_NHANVIEN_THUOC_CONGTY;
+
+alter table PHIEUDEXUATMUAHANG
+   drop constraint FK_PHIEUDEX_DENGHI_CONGTY;
+
+drop table CHUCVU;
+
+drop table CONGTY;
+
+drop table GOMCHITIET;
+
+drop table HANGHOA;
+
+drop table NHANVIEN;
+
+drop table PHIEUDEXUATMUAHANG;
+
+/*==============================================================*/
+/* Table: CHUCVU                                                */
+/*==============================================================*/
+create table CHUCVU
+(
+    MACHUCVU             CHAR(6)         not null,
+    TENCHUCVU            CHAR(64),
+constraint PK_CHUCVU primary key (MACHUCVU)
+);
+
+/*==============================================================*/
+/* Table: CONGTY                                                */
+/*==============================================================*/
+create table CONGTY
+(
+    MACONGTY             CHAR(6)         not null,
+    TENCONGTY            CHAR(254),
+    SODIENTHOAI          CHAR(12),
+    DIACHI               CHAR(254),
+constraint PK_CONGTY primary key (MACONGTY)
+);
+
+/*==============================================================*/
+/* Table: GOMCHITIET                                            */
+/*==============================================================*/
+create table GOMCHITIET
+(
+    SOPHIEU              CHAR(6)         not null,
+    MAHANGHOA            CHAR(6)         not null,
+    NOIDUNGDENGHI        CHAR(254),
+    SOLUONGDEXUAT        INTEGER,
+    SOLUONGTON           INTEGER,
+    SOLUONGNHAN          INTEGER,
+    GHICHU               CHAR(255),
+constraint PK_GOMCHITIET primary key (SOPHIEU, MAHANGHOA)
+);
+
+/*==============================================================*/
+/* Table: HANGHOA                                               */
+/*==============================================================*/
+create table HANGHOA
+(
+    MAHANGHOA            CHAR(6)         not null,
+    TENHANGHOA           CHAR(254),
+    DONVITINH            CHAR(16),
+    GIATIEN              CURRENCY,
+constraint PK_HANGHOA primary key (MAHANGHOA)
+);
+
+/*==============================================================*/
+/* Table: NHANVIEN                                              */
+/*==============================================================*/
+create table NHANVIEN
+(
+    MANHANVIEN           CHAR(6)         not null,
+    MACONGTY             CHAR(6)         not null,
+    MACHUCVU             CHAR(6)         not null,
+    HOVATEN              CHAR(64),
+    SODIENTHOAI          CHAR(12),
+    DIACHI               CHAR(254),
+constraint PK_NHANVIEN primary key (MANHANVIEN)
+);
+
+/*==============================================================*/
+/* Table: PHIEUDEXUATMUAHANG                                    */
+/*==============================================================*/
+create table PHIEUDEXUATMUAHANG
+(
+    SOPHIEU              CHAR(6)         not null,
+    MACONGTY             CHAR(6)         not null,
+    NGAYDEXUAT           DATE,
+    SOTIENBANGCHU        CHAR(254),
+constraint PK_PHIEUDEXUATMUAHANG primary key (SOPHIEU)
+);
+
+alter table GOMCHITIET
+   add constraint FK_GOMCHITI_GOMCHITIE_PHIEUDEX foreign key (SOPHIEU)
+      references PHIEUDEXUATMUAHANG (SOPHIEU);
+
+alter table GOMCHITIET
+   add constraint FK_GOMCHITI_GOMCHITIE_HANGHOA foreign key (MAHANGHOA)
+      references HANGHOA (MAHANGHOA);
+
+alter table NHANVIEN
+   add constraint FK_NHANVIEN_CO_CHUCVU foreign key (MACHUCVU)
+      references CHUCVU (MACHUCVU);
+
+alter table NHANVIEN
+   add constraint FK_NHANVIEN_THUOC_CONGTY foreign key (MACONGTY)
+      references CONGTY (MACONGTY);
+
+alter table PHIEUDEXUATMUAHANG
+   add constraint FK_PHIEUDEX_DENGHI_CONGTY foreign key (MACONGTY)
+      references CONGTY (MACONGTY);
+
